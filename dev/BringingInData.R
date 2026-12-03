@@ -36,6 +36,20 @@ randomizer <- as_tibble(read.xlsx(paste(directory,"TOC.xlsx",sep=""),sheet=4))
 resultsraw <- as_tibble(read.xlsx(paste(directory,"TOC.xlsx",sep=""),sheet=5))
 judges <- as_tibble(read.xlsx(paste(directory,"TOC.xlsx",sep=""),sheet=6))
 
+## change All stars to 101 and 102 so that the season variable is numeric
+seeds <- seeds %>%
+  mutate(season = ifelse(season == "All Star Christmas","101.0"
+                 ,ifelse(season =="All Star Christmas 2","102.0",season) ))
+randomizer <- randomizer %>%
+  mutate(season = ifelse(season == "All Star Christmas","101.0"
+                 ,ifelse(season =="All Star Christmas 2","102.0",season) ))
+resultsraw <- resultsraw %>%
+  mutate(season = ifelse(season == "All Star Christmas","101.0"
+                 ,ifelse(season =="All Star Christmas 2","102.0",season) ))
+judges <- judges %>%
+  mutate(season = ifelse(season == "All Star Christmas","101.0"
+                 ,ifelse(season =="All Star Christmas 2","102.0",season) ))
+
 ## for now, remove flag for whether the judge is a person of color
 judges <- judges %>%
   select(!personOfColor) %>%
@@ -335,6 +349,7 @@ results <- resultsraw %>%
       randomizerlongform <- randomizerlongform %>% ungroup()
       results <- results %>% ungroup()
       judges <- judges %>% ungroup()
+
 ## save things as RDA
 
 save(seeds, file = "data/seeds.rda")
