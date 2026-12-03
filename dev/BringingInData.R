@@ -105,7 +105,9 @@ results <- resultsraw %>%
 ## Add Y & X values to support the bracket creation
 # Note: still need y values for Qualifier rounds
   results <- results %>%
-    left_join(seeds) %>%
+    left_join(seeds %>%
+                # remove the variables we don't need here
+                select(chef,season,seed,coast,region)) %>%
     mutate(x=case_when(round=="Round of 32" & grepl("East",coast) ~ 100
                        ,round=="Round of 32" & grepl("West",coast) ~ 0
                        ,round=="Round of 16" & grepl("East",coast) ~ 85
