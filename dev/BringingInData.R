@@ -68,8 +68,10 @@ chefs <- chefs %>%
   mainbracketqualsovertime <- seedstemp %>%
     select(chef,season,qualifier) %>%
     mutate(season=paste0("season",season)) %>%
+    ## how many seasons
     group_by(chef) %>%
     mutate(totalseasons = n()) %>%
+    ## how many times in qualifier
     group_by(chef,qualifier) %>%
     mutate(seasonstatus = n()) %>%
     ungroup() %>%
@@ -80,6 +82,7 @@ chefs <- chefs %>%
                                       ,seasonstatus,NA), na.rm=T ))
 
     # how many times were they in qualifiers and main bracket?
+    # fix the cases when there's non-numeric values
     mainbracketqualsovertime$inqualifiers[is.infinite(
       mainbracketqualsovertime$inqualifiers) | is.nan(
         mainbracketqualsovertime$inqualifiers) ] <- 0
