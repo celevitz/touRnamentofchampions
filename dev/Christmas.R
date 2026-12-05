@@ -14,13 +14,19 @@ christmasresults <- resultsraw %>%
   filter(!(is.na(Christmas))) %>%
   group_by(season,episode,round,challenge,Christmas_team) %>%
   ## for christmas total, min, max, difference: I'll need to de-duplicate
-  ##    rows when I do the analysis
+  ##    rows based on grouping variables when I do the analysis
   mutate(christmastotal=sum(total,na.rm=T)
          ,min=min(total,na.rm=T)
          ,max=max(total,na.rm=T)
          ,difference = max-min
          ## want to be able to say whether sweet or savory was the better score
-         ,higherscore=ifelse(total==max,1,0))
+         ,higherscore=ifelse(total==max,1,0)) %>%
+  ## difference between the teams in a single challenge
+  ## in analysis, will need to de-duplicate rows based on the grouping variables
+  ungroup() %>% group_by(season,episode,round,challenge) %>%
+  mutate(challengemin=min(christmastotal,na.rm=T)
+         ,challengemax = max(christmastotal,na.rm=T)
+         ,challengedifference = challengemax-challengemin  )
 
 
 ## Gender distribution of sweet/savory: chi sq
